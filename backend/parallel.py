@@ -3,5 +3,5 @@ from .physics import read_point
 
 
 def read_task(task):
-    config, voltage, seed = task
-    return read_point(config, voltage, seed)
+    config, voltage, seed, *sample = task
+    return read_point(config, voltage, seed, sample_count=sample[0] if sample else 0)

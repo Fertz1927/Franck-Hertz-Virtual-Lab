@@ -19,6 +19,7 @@ class Config(BaseModel):
     seed: int = Field(42, ge=0, le=999999)
 
 class PointRequest(BaseModel):
+    sample_count: Literal[0, 10, 25, 50, 100] = 0
     config: Config
     voltage_v: float = Field(..., ge=0, le=90)
     index: int = Field(0, ge=0, le=100000)
@@ -48,7 +49,7 @@ def point(request: PointRequest):
     c = as_dict(request.config)
     if request.voltage_v > c['max_v']:
         raise HTTPException(422, 'Voltaje superior al máximo configurado')
-    row = read_point(c, request.voltage_v, c['seed'] + 10000 + request.index)
+    row = read_point(c, request.voltage_v, c['seed'] + 10000 + request.index, sample_count=request.sample_count)
     row['Corriente medida (pA)'] = round((row['Corriente bruta (pA)'] - request.offset_pa) / CURRENT_RESOLUTION_PA) * CURRENT_RESOLUTION_PA
     return row
 
@@ -62,6 +63,7 @@ from .parallel import read_task
 _batch_lock = Lock()
 
 class BatchRequest(BaseModel):
+    sample_count: Literal[0, 10, 25, 50, 100] = 0
     config: Config
     start_index: int = Field(0, ge=0, le=900)
     count: int = Field(24, ge=1, le=64)
@@ -77,6 +79,8 @@ def batch(request: BatchRequest):
         raise HTTPException(422, 'Índice fuera del barrido')
     tasks = [(c, v, c['seed'] + 10000 + i) for i, v in
              enumerate(grid[start:start + request.count], start)]
+    if request.sample_count:
+        tasks[-1] = (*tasks[-1], request.sample_count)
     workers = min(request.workers, os.cpu_count() or 1, len(tasks))
     if not _batch_lock.acquire(blocking=False):
         raise HTTPException(503, 'Otro lote está en ejecución; reintenta después')
