@@ -1,9 +1,27 @@
 from typing import Literal
+from functools import wraps
+import os
+from threading import Lock
 from decimal import Decimal
 import numpy as np
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from .physics import read_point, CURRENT_RESOLUTION_PA
+
+MAX_WORKERS = max(1, min(8, int(os.getenv('FH_MAX_WORKERS', '8')), os.cpu_count() or 1))
+MAX_BATCH = max(1, min(64, int(os.getenv('FH_MAX_BATCH', '64'))))
+_batch_lock = Lock()
+
+def exclusive(fn):
+    @wraps(fn)
+    def wrapped(*args, **kwargs):
+        if not _batch_lock.acquire(blocking=False):
+            raise HTTPException(503, 'Servidor ocupado; reintenta después')
+        try:
+            return fn(*args, **kwargs)
+        finally:
+            _batch_lock.release()
+    return wrapped
 
 app = FastAPI(title='Franck-Hertz virtual', version='0.1.0')
 
@@ -30,9 +48,10 @@ def as_dict(config):
 
 @app.get('/health')
 def health():
-    return {'status': 'ok'}
+    return {'status': 'ok', 'max_workers': MAX_WORKERS, 'max_batch': MAX_BATCH}
 
 @app.post('/calibrate')
+@exclusive
 def calibrate(config: Config):
     c = as_dict(config)
     samples = [read_point(c, 0.0, c['seed'] + 5000 + i)['Corriente bruta (pA)'] for i in range(5)]
@@ -45,6 +64,7 @@ def voltages(config: Config):
     return {'voltages': [float(i * step) for i in range(int(maximum // step) + 1)]}
 
 @app.post('/point')
+@exclusive
 def point(request: PointRequest):
     c = as_dict(request.config)
     if request.voltage_v > c['max_v']:
@@ -54,13 +74,9 @@ def point(request: PointRequest):
     return row
 
 # Adquisición por lotes: un único lote paralelo simultáneo por servidor.
-import os
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
-from threading import Lock
 from .parallel import read_task
-
-_batch_lock = Lock()
 
 class BatchRequest(BaseModel):
     sample_count: Literal[0, 10, 25, 50, 100] = 0
@@ -78,10 +94,10 @@ def batch(request: BatchRequest):
     if start >= len(grid):
         raise HTTPException(422, 'Índice fuera del barrido')
     tasks = [(c, v, c['seed'] + 10000 + i) for i, v in
-             enumerate(grid[start:start + request.count], start)]
+             enumerate(grid[start:start + min(request.count, MAX_BATCH)], start)]
     if request.sample_count:
         tasks[-1] = (*tasks[-1], request.sample_count)
-    workers = min(request.workers, os.cpu_count() or 1, len(tasks))
+    workers = min(request.workers, MAX_WORKERS, len(tasks))
     if not _batch_lock.acquire(blocking=False):
         raise HTTPException(503, 'Otro lote está en ejecución; reintenta después')
     try:

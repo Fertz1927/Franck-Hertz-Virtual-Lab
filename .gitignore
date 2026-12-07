@@ -1,13 +1,19 @@
-/.venv
-
-mlruns/
+# Entornos virtuales
 .venv/
-__pycache__/
+venv/
 
+# Python
+__pycache__/
+*.pyc
+
+# MLflow
 mlruns/
-.venv/
-__pycache__/
 
-# Archivos locales y perfilado
+# Archivos locales
 .DS_Store
 *.prof
+*.log
+.env
+
+# CSV generados durante benchmarks
+benchmark_*/*.csv
