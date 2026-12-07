@@ -1,1 +1,9 @@
 /.venv
+
+mlruns/
+.venv/
+__pycache__/
+
+mlruns/
+.venv/
+__pycache__/
