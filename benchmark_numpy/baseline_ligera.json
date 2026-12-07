@@ -1,0 +1,32 @@
+{
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "cases": {
+    "ligera": {
+      "config": {
+        "gas": "Mercurio",
+        "temperature_c": 180,
+        "brake_v": 1.5,
+        "max_v": 42,
+        "step_v": 0.5,
+        "electrons": 1000,
+        "integration_s": 0.5,
+        "noise_scale": 0.2,
+        "seed": 42
+      },
+      "points": 85,
+      "trajectories": 42500,
+      "times_s": [
+        0.4454879580000001,
+        0.44777612499999997,
+        0.436344375
+      ],
+      "median_s": 0.4454879580000001,
+      "mean_point_ms": 5.2410348,
+      "trajectories_per_s": 95401.00744990281,
+      "reproducible": true,
+      "sha256": "23abeca7136662333187b543fc71657f4edd9e78893cca8b9883b17b5a4ca848"
+    }
+  }
+}

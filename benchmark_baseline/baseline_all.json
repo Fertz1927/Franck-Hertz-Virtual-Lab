@@ -1,0 +1,82 @@
+{
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "cases": {
+    "ligera": {
+      "config": {
+        "gas": "Mercurio",
+        "temperature_c": 180,
+        "brake_v": 1.5,
+        "max_v": 42,
+        "step_v": 0.5,
+        "electrons": 1000,
+        "integration_s": 0.5,
+        "noise_scale": 0.2,
+        "seed": 42
+      },
+      "points": 85,
+      "trajectories": 42500,
+      "times_s": [
+        0.44825529099999994,
+        0.442162708,
+        0.43147187499999995
+      ],
+      "median_s": 0.442162708,
+      "mean_point_ms": 5.201914211764706,
+      "trajectories_per_s": 96118.46325131516,
+      "reproducible": true,
+      "sha256": "23abeca7136662333187b543fc71657f4edd9e78893cca8b9883b17b5a4ca848"
+    },
+    "intermedia": {
+      "config": {
+        "gas": "Mercurio",
+        "temperature_c": 180,
+        "brake_v": 1.5,
+        "max_v": 42,
+        "step_v": 0.2,
+        "electrons": 3000,
+        "integration_s": 1.0,
+        "noise_scale": 0.2,
+        "seed": 42
+      },
+      "points": 211,
+      "trajectories": 633000,
+      "times_s": [
+        3.2771372499999996,
+        3.2812875419999994,
+        3.3738282920000007
+      ],
+      "median_s": 3.2812875419999994,
+      "mean_point_ms": 15.551125791469193,
+      "trajectories_per_s": 192912.07853554215,
+      "reproducible": true,
+      "sha256": "a9b769c7200901e95428e91149d7d4674b31c02ca73bccc6330b083d23e9c19b"
+    },
+    "alta": {
+      "config": {
+        "gas": "Mercurio",
+        "temperature_c": 180,
+        "brake_v": 1.5,
+        "max_v": 42,
+        "step_v": 0.1,
+        "electrons": 5000,
+        "integration_s": 3.0,
+        "noise_scale": 0.2,
+        "seed": 42
+      },
+      "points": 421,
+      "trajectories": 5052000,
+      "times_s": [
+        22.876401041999998,
+        22.862870459,
+        23.081779708999996
+      ],
+      "median_s": 22.876401041999998,
+      "mean_point_ms": 54.33824475534441,
+      "trajectories_per_s": 220838.933131342,
+      "reproducible": true,
+      "sha256": "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22"
+    }
+  }
+}

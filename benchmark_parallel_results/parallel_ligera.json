@@ -1,0 +1,45 @@
+{
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "case": "ligera",
+  "config": {
+    "gas": "Mercurio",
+    "temperature_c": 180,
+    "brake_v": 1.5,
+    "max_v": 42,
+    "step_v": 0.5,
+    "electrons": 1000,
+    "integration_s": 0.5,
+    "noise_scale": 0.2,
+    "seed": 42
+  },
+  "points": 85,
+  "original_sha256": "23abeca7136662333187b543fc71657f4edd9e78893cca8b9883b17b5a4ca848",
+  "results": {
+    "1": {
+      "times_s": [
+        0.451189084
+      ],
+      "median_s": 0.451189084,
+      "speedup": 1.0,
+      "hashes": [
+        "23abeca7136662333187b543fc71657f4edd9e78893cca8b9883b17b5a4ca848"
+      ],
+      "matches_sequential": true,
+      "matches_original": true
+    },
+    "2": {
+      "times_s": [
+        0.387034458
+      ],
+      "median_s": 0.387034458,
+      "speedup": 1.1657594683727102,
+      "hashes": [
+        "23abeca7136662333187b543fc71657f4edd9e78893cca8b9883b17b5a4ca848"
+      ],
+      "matches_sequential": true,
+      "matches_original": true
+    }
+  }
+}

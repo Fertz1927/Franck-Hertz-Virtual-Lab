@@ -1,0 +1,101 @@
+{
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "case": "alta",
+  "config": {
+    "gas": "Mercurio",
+    "temperature_c": 180,
+    "brake_v": 1.5,
+    "max_v": 42,
+    "step_v": 0.1,
+    "electrons": 5000,
+    "integration_s": 3.0,
+    "noise_scale": 0.2,
+    "seed": 42
+  },
+  "points": 421,
+  "original_sha256": "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22",
+  "results": {
+    "1": {
+      "times_s": [
+        23.223211250000002,
+        23.451992125000004,
+        23.00726070799999
+      ],
+      "median_s": 23.223211250000002,
+      "speedup": 1.0,
+      "hashes": [
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22",
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22",
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22"
+      ],
+      "matches_sequential": true,
+      "matches_original": true
+    },
+    "2": {
+      "times_s": [
+        11.908973667000001,
+        12.742449500000006,
+        12.032110917000011
+      ],
+      "median_s": 12.032110917000011,
+      "speedup": 1.9301028232035522,
+      "hashes": [
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22",
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22",
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22"
+      ],
+      "matches_sequential": true,
+      "matches_original": true
+    },
+    "4": {
+      "times_s": [
+        6.595467625000005,
+        7.359671292000002,
+        7.4769622499999855
+      ],
+      "median_s": 7.359671292000002,
+      "speedup": 3.1554685431730825,
+      "hashes": [
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22",
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22",
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22"
+      ],
+      "matches_sequential": true,
+      "matches_original": true
+    },
+    "6": {
+      "times_s": [
+        5.607790584,
+        5.8643700420000044,
+        6.262900250000001
+      ],
+      "median_s": 5.8643700420000044,
+      "speedup": 3.9600521596825904,
+      "hashes": [
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22",
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22",
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22"
+      ],
+      "matches_sequential": true,
+      "matches_original": true
+    },
+    "8": {
+      "times_s": [
+        5.466923584,
+        5.255213667,
+        6.153085958999981
+      ],
+      "median_s": 5.466923584,
+      "speedup": 4.247948758231629,
+      "hashes": [
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22",
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22",
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22"
+      ],
+      "matches_sequential": true,
+      "matches_original": true
+    }
+  }
+}

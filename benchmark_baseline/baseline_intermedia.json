@@ -1,0 +1,32 @@
+{
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "cases": {
+    "intermedia": {
+      "config": {
+        "gas": "Mercurio",
+        "temperature_c": 180,
+        "brake_v": 1.5,
+        "max_v": 42,
+        "step_v": 0.2,
+        "electrons": 3000,
+        "integration_s": 1.0,
+        "noise_scale": 0.2,
+        "seed": 42
+      },
+      "points": 211,
+      "trajectories": 633000,
+      "times_s": [
+        3.3095026250000004,
+        3.3853525,
+        3.3187756250000007
+      ],
+      "median_s": 3.3187756250000007,
+      "mean_point_ms": 15.728794431279624,
+      "trajectories_per_s": 190732.99057389572,
+      "reproducible": true,
+      "sha256": "a9b769c7200901e95428e91149d7d4674b31c02ca73bccc6330b083d23e9c19b"
+    }
+  }
+}
