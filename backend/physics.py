@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from functools import lru_cache
 import numpy as np
 
 ELEMENTARY_CHARGE_C = 1.602176634e-19
@@ -26,7 +27,7 @@ GASES = {
     },
 }
 
-
+@lru_cache(maxsize=128)
 def vapor_pressure_pa(temp_c: float, gas: str) -> float:
     """Mercury vapor pressure from the cited lab relation; Ne uses sealed-gas model."""
     temp_k = temp_c + 273.15
@@ -39,7 +40,7 @@ def vapor_pressure_pa(temp_c: float, gas: str) -> float:
     reference_k = GASES[gas]["nominal_c"] + 273.15
     return GASES[gas]["reference_pressure_pa"] * temp_k / reference_k
 
-
+@lru_cache(maxsize=128)
 def mean_free_path_m(temp_c: float, gas: str) -> float:
     """Hard-sphere mean free path from gas density and atomic radius."""
     preset = GASES[gas]
@@ -49,7 +50,7 @@ def mean_free_path_m(temp_c: float, gas: str) -> float:
     radius = preset["atom_radius_m"]
     return 1.0 / (np.sqrt(2.0) * np.pi * number_density * radius**2)
 
-
+@lru_cache(maxsize=128)
 def vapor_ratio(temp_c: float, gas: str) -> float:
     """Relative number density, normalized to the nominal gas temperature."""
     nominal = GASES[gas]["nominal_c"]
