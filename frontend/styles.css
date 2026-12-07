@@ -6,3 +6,5 @@
 .analysis-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.analysis-controls input[type=number]{width:85px}.analysis-controls label{display:flex;align-items:center;gap:6px} #chart{cursor:crosshair}
 
 #chart{display:block;max-height:none;object-fit:fill;width:100%;height:auto}#choose0{color:#a3e635}#choose1{color:#f472b6}button[aria-pressed=true]{outline:2px solid currentColor}
+
+.parallel-control{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.parallel-control select{flex:0 1 115px;min-width:0;max-width:100%}
