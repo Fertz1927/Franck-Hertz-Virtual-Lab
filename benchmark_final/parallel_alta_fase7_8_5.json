@@ -1,0 +1,57 @@
+{
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "case": "alta",
+  "config": {
+    "gas": "Mercurio",
+    "temperature_c": 180,
+    "brake_v": 1.5,
+    "max_v": 42,
+    "step_v": 0.1,
+    "electrons": 5000,
+    "integration_s": 3.0,
+    "noise_scale": 0.2,
+    "seed": 42
+  },
+  "points": 421,
+  "original_sha256": "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22",
+  "results": {
+    "1": {
+      "times_s": [
+        23.813500625
+      ],
+      "median_s": 23.813500625,
+      "speedup": 1.0,
+      "hashes": [
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22"
+      ],
+      "matches_sequential": true,
+      "matches_original": true
+    },
+    "6": {
+      "times_s": [
+        7.276350416
+      ],
+      "median_s": 7.276350416,
+      "speedup": 3.2727259221376124,
+      "hashes": [
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22"
+      ],
+      "matches_sequential": true,
+      "matches_original": true
+    },
+    "8": {
+      "times_s": [
+        6.765570125
+      ],
+      "median_s": 6.765570125,
+      "speedup": 3.51980693201373,
+      "hashes": [
+        "2c3ea83f77abfaad85bbb343363ea6de101134a76aeff314d115c355a5e49e22"
+      ],
+      "matches_sequential": true,
+      "matches_original": true
+    }
+  }
+}
