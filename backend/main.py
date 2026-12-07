@@ -51,3 +51,68 @@ def point(request: PointRequest):
     row = read_point(c, request.voltage_v, c['seed'] + 10000 + request.index)
     row['Corriente medida (pA)'] = round((row['Corriente bruta (pA)'] - request.offset_pa) / CURRENT_RESOLUTION_PA) * CURRENT_RESOLUTION_PA
     return row
+
+# Adquisición por lotes: un único lote paralelo simultáneo por servidor.
+import os
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
+from threading import Lock
+from .parallel import read_task
+
+_batch_lock = Lock()
+
+class BatchRequest(BaseModel):
+    config: Config
+    start_index: int = Field(0, ge=0, le=900)
+    count: int = Field(24, ge=1, le=64)
+    offset_pa: float = Field(..., ge=0, le=700)
+    workers: int = Field(6, ge=1, le=8)
+
+@app.post('/batch')
+def batch(request: BatchRequest):
+    c = as_dict(request.config)
+    grid = voltages(request.config)['voltages']
+    start = request.start_index
+    if start >= len(grid):
+        raise HTTPException(422, 'Índice fuera del barrido')
+    tasks = [(c, v, c['seed'] + 10000 + i) for i, v in
+             enumerate(grid[start:start + request.count], start)]
+    workers = min(request.workers, os.cpu_count() or 1, len(tasks))
+    if not _batch_lock.acquire(blocking=False):
+        raise HTTPException(503, 'Otro lote está en ejecución; reintenta después')
+    try:
+        if workers == 1:
+            rows = list(map(read_task, tasks))
+        else:
+            with ProcessPoolExecutor(max_workers=workers, mp_context=get_context('spawn')) as pool:
+                rows = list(pool.map(read_task, tasks))
+        for row in rows:
+            row['Corriente medida (pA)'] = round((row['Corriente bruta (pA)'] - request.offset_pa) / CURRENT_RESOLUTION_PA) * CURRENT_RESOLUTION_PA
+        return {'rows': rows, 'workers': workers, 'next_index': start + len(rows)}
+    finally:
+        _batch_lock.release()
+
+# Recuperación bajo demanda: no modifica los datos del barrido.
+class CollectiveRequest(BaseModel):
+    config: Config
+    voltage_v: float = Field(..., ge=0, le=90)
+    index: int = Field(0, ge=0, le=100000)
+    sample_count: Literal[10, 25, 50, 100] = 25
+
+@app.post('/collective')
+def collective(request: CollectiveRequest):
+    c = as_dict(request.config)
+    if request.voltage_v > c['max_v']:
+        raise HTTPException(422, 'Voltaje superior al máximo configurado')
+    seed = c['seed'] + 10000 + request.index
+    if not _batch_lock.acquire(blocking=False):
+        raise HTTPException(503, 'Adquisición en ejecución; reintenta después')
+    try:
+        row = read_point(c, request.voltage_v, seed, sample_count=request.sample_count)
+        sample = row['_electron_sample']
+        return {'voltage_v': request.voltage_v, 'index': request.index,
+                'seed': seed, 'sample_count': len(sample), 'sample': sample,
+                'transmitted_count': sum(e['transmitted'] for e in sample),
+                'n_trajectories': row['Trayectorias Monte Carlo']}
+    finally:
+        _batch_lock.release()

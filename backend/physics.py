@@ -59,7 +59,7 @@ def vapor_ratio(temp_c: float, gas: str) -> float:
     return float(current_density / reference_density)
 
 
-def simulate_trajectories(config: dict, voltage_v: float, seed: int) -> dict:
+def simulate_trajectories(config: dict, voltage_v: float, seed: int, sample_count: int = 0) -> dict:
     """Monte Carlo electron paths with exponential free flights and discrete losses."""
     rng = np.random.default_rng(seed)
     gas = config["gas"]
@@ -81,6 +81,9 @@ def simulate_trajectories(config: dict, voltage_v: float, seed: int) -> dict:
     rep_positions = [0.0]
     rep_energies = [float(initial_energy[0])]
     rep_events = []
+    if not isinstance(sample_count, int) or not 0 <= sample_count <= 100:
+        raise ValueError("sample_count debe estar entre 0 y 100")
+    sample_events = [[] for _ in range(sample_count)]
     for _ in range(max_events):
         position += rng.exponential(free_path, count)
         active = position < path_length
@@ -110,6 +113,9 @@ def simulate_trajectories(config: dict, voltage_v: float, seed: int) -> dict:
         if np.any(excite):
             excited_indices = active_indices[excite]
             excitations[excited_indices] += 1
+            if sample_count:
+                for idx in excited_indices[excited_indices < sample_count]:
+                    sample_events[int(idx)].append(float(position[idx] / path_length))
 
     final_energy = initial_energy + effective_voltage - excitations * preset["energy"]
     transmitted = final_energy >= config["brake_v"]
@@ -119,7 +125,11 @@ def simulate_trajectories(config: dict, voltage_v: float, seed: int) -> dict:
         rep_positions.append(1.0)
         rep_energies.append(float(max(0.0, final_energy[0])))
 
+    sample = [{"id": i, "initial_energy_ev": float(initial_energy[i]),
+               "events_x": sample_events[i], "final_energy_ev": float(final_energy[i]),
+               "transmitted": bool(transmitted[i])} for i in range(sample_count)]
     return {
+        **({"sample": sample} if sample_count else {}),
         "transmission_probability": transmission_probability,
         "n_trajectories": count,
         "mean_free_path_mm": free_path * 1000,
@@ -130,13 +140,13 @@ def simulate_trajectories(config: dict, voltage_v: float, seed: int) -> dict:
     }
 
 
-def read_point(config: dict, voltage_v: float, seed: int) -> dict:
+def read_point(config: dict, voltage_v: float, seed: int, sample_count: int = 0) -> dict:
     """Simulate one picoammeter reading from stochastic electron trajectories."""
     rng = np.random.default_rng(seed + 1901)
     gas = config["gas"]
     preset = GASES[gas]
     density = vapor_ratio(config["temperature_c"], gas)
-    trajectories = simulate_trajectories(config, voltage_v, seed)
+    trajectories = simulate_trajectories(config, voltage_v, seed, sample_count)
 
     background_current_pa = 0.8
     mean_current_pa = background_current_pa + EMISSION_CURRENT_PA * trajectories["transmission_probability"]
@@ -167,6 +177,7 @@ def read_point(config: dict, voltage_v: float, seed: int) -> dict:
         raw_current_pa = round(min(700.0, 520.0 + (voltage_v - discharge_v) * 6.0) / CURRENT_RESOLUTION_PA) * CURRENT_RESOLUTION_PA
 
     return {
+        **({"_electron_sample": trajectories["sample"]} if sample_count else {}),
         "Voltaje acelerador (V)": float(voltage_v),
         "Corriente bruta (pA)": raw_current_pa,
         "Corriente medida (pA)": raw_current_pa,

@@ -8,3 +8,17 @@
 #chart{display:block;max-height:none;object-fit:fill;width:100%;height:auto}#choose0{color:#a3e635}#choose1{color:#f472b6}button[aria-pressed=true]{outline:2px solid currentColor}
 
 .parallel-control{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.parallel-control select{flex:0 1 115px;min-width:0;max-width:100%}
+
+/* Compact camera panel; collective controls do not reserve space in individual mode. */
+.camera-panel [hidden]{display:none!important}
+.camera-panel{padding:14px}
+.camera-panel h2{margin-bottom:10px}
+.camera-panel #apparatus{height:clamp(160px,29vh,280px)}
+.camera-panel .scene-controls{gap:6px 9px;margin-top:6px}
+.camera-panel .scene-controls label,.camera-panel .scene-controls button{margin:0}
+.camera-panel .scene-controls button,.camera-panel .scene-controls select{padding:5px 7px;font-size:13px}
+.camera-panel p,.camera-panel .legend,.camera-panel #energy-status{margin:5px 0;line-height:1.3}
+.camera-panel #scene-status{min-height:0}
+.camera-panel #collectiveStatus:empty{display:none}
+.camera-panel #energy{display:block;width:100%;height:clamp(125px,21vh,210px);object-fit:fill;max-height:none}
+@media(max-width:800px){.camera-panel #apparatus{height:220px}.camera-panel #energy{height:auto;min-height:125px}}
