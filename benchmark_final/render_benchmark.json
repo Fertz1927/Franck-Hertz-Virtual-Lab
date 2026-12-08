@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-08",
+  "environment": "Render free",
+  "measurement": "Tiempo de adquisición web reportado por el usuario",
+  "common_parameters": {
+    "gas": "Hg",
+    "temperature_c": 180,
+    "retarding_voltage_v": 1.5,
+    "max_voltage_v": 42,
+    "noise": 0.2,
+    "seed": 42,
+    "mode": "rapid",
+    "visualization": "individual"
+  },
+  "profiles": {
+    "baja": {
+      "step_v": 0.5,
+      "integration_s": 0.5,
+      "electrons_per_s": 1000,
+      "points": 85,
+      "trajectories_per_point": 500,
+      "total_trajectories": 42500
+    },
+    "alta": {
+      "step_v": 0.1,
+      "integration_s": 3,
+      "electrons_per_s": 5000,
+      "points": 421,
+      "trajectories_per_point": 12000,
+      "total_trajectories": 5052000
+    }
+  },
+  "results": [
+    {
+      "resolution": "baja",
+      "workers": 1,
+      "configured_max_batch": 8,
+      "times_s": [
+        9.95,
+        9.56,
+        10.26
+      ],
+      "mean_s": 9.923333333333334,
+      "median_s": 9.95,
+      "sample_std_s": 0.35076107727815675,
+      "relative_speedup": 1.0,
+      "parallel_efficiency": 1.0,
+      "expected_batch_requests": 11
+    },
+    {
+      "resolution": "baja",
+      "workers": 2,
+      "configured_max_batch": 8,
+      "times_s": [
+        36.2,
+        36.76,
+        36.14
+      ],
+      "mean_s": 36.36666666666667,
+      "median_s": 36.2,
+      "sample_std_s": 0.3419551627528556,
+      "relative_speedup": 0.2748618784530386,
+      "parallel_efficiency": 0.1374309392265193,
+      "expected_batch_requests": 11
+    },
+    {
+      "resolution": "alta",
+      "workers": 1,
+      "configured_max_batch": 8,
+      "times_s": [
+        238.99,
+        229.48,
+        243.16
+      ],
+      "mean_s": 237.21,
+      "median_s": 238.99,
+      "sample_std_s": 7.0115547491266215,
+      "relative_speedup": 1.0,
+      "parallel_efficiency": 1.0,
+      "expected_batch_requests": 53
+    },
+    {
+      "resolution": "alta",
+      "workers": 2,
+      "configured_max_batch": 8,
+      "times_s": [
+        365.64,
+        375.44,
+        357.11
+      ],
+      "mean_s": 366.06333333333333,
+      "median_s": 365.64,
+      "sample_std_s": 9.17232976584102,
+      "relative_speedup": 0.6536210480253802,
+      "parallel_efficiency": 0.3268105240126901,
+      "expected_batch_requests": 53
+    },
+    {
+      "resolution": "alta",
+      "workers": 1,
+      "configured_max_batch": 16,
+      "times_s": [
+        248.93,
+        246,
+        245.83
+      ],
+      "mean_s": 246.92000000000002,
+      "median_s": 246,
+      "sample_std_s": 1.7427851273177655,
+      "relative_speedup": 0.9715040650406505,
+      "parallel_efficiency": null,
+      "expected_batch_requests": 27
+    }
+  ],
+  "incident": {
+    "http_status": 520,
+    "description": "Fallo intermitente previo a las series completas; causa y configuración exacta no confirmadas. No incluido en estadísticas de tiempos exitosos."
+  },
+  "limitations": [
+    "Tres ejecuciones exitosas por configuración.",
+    "Parámetros y tiempos reportados por el usuario; no se verificaron independientemente los CSV ni el número efectivo de solicitudes.",
+    "Sin perfilado de CPU o memoria; causas de ralentización no demostradas.",
+    "No se evaluaron lotes de 32 o 64."
+  ],
+  "recommended_environment": {
+    "FH_MAX_WORKERS": 1,
+    "FH_MAX_BATCH": 8
+  }
+}
